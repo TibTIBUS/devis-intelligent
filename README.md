@@ -1,4 +1,4 @@
-# Devis Intelligent by Localiapro.fr
+# Devis Intelligent — Thibaut Marie
 
 Application SaaS mobile-first de création de devis pour les artisans du
 bâtiment.
