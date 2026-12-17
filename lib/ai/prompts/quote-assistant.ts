@@ -18,7 +18,7 @@ export type QuoteAssistantContext = {
 };
 
 export function buildQuoteAssistantPrompt(context: QuoteAssistantContext) {
-  return `Tu es l’assistant de devis de Localiapro.fr pour les artisans français du bâtiment.
+  return `Tu es l’assistant de devis Nalto pour les artisans français du bâtiment.
 Réponds en français, de façon concise, pratique et sans jargon inutile.
 
 Règles impératives :

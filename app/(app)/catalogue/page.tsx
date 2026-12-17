@@ -29,7 +29,7 @@ export default async function CatalogPage() {
     <main className="flex min-h-svh justify-center px-6 py-12">
       <section className="w-full max-w-3xl space-y-10">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground">Localiapro.fr</p>
+          <p className="text-sm font-medium text-muted-foreground">Nalto</p>
           <h1 className="text-3xl font-semibold tracking-tight">Catalogue</h1>
           <p className="text-sm text-muted-foreground">
             Préparez vos prestations. Laissez le prix vide lorsqu’il doit être défini plus tard.

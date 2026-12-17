@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { NaltoLogo } from "@/components/brand/nalto-logo";
 import { Button } from "@/components/ui/button";
 
 const benefits = [
@@ -19,21 +20,27 @@ const benefits = [
 
 export default function Home() {
   return (
-    <main className="min-h-svh bg-muted/30">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 lg:px-8">
-        <Link className="text-base font-semibold tracking-tight" href="/">
-          Localiapro.fr
-        </Link>
-        <Button asChild variant="outline">
-          <Link href="/connexion">Se connecter</Link>
-        </Button>
+    <main className="min-h-svh bg-background">
+      <header className="bg-nalto-navy text-nalto-cream">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 lg:px-8">
+          <Link aria-label="Nalto, accueil" href="/">
+            <NaltoLogo />
+          </Link>
+          <Button
+            asChild
+            className="border-white/30 bg-transparent text-nalto-cream hover:bg-white/10 hover:text-nalto-cream"
+            variant="outline"
+          >
+            <Link href="/connexion">Se connecter</Link>
+          </Button>
+        </div>
       </header>
 
       <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-20 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-28 lg:pt-20">
         <div className="max-w-2xl space-y-8">
           <div className="space-y-5">
-            <p className="text-sm font-medium text-muted-foreground">
-              Devis Intelligent · Localiapro.fr
+            <p className="text-sm font-bold tracking-wide text-primary uppercase">
+              Dictez. Vérifiez. Envoyez.
             </p>
             <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
               Des devis clairs, créés en quelques minutes.
@@ -62,7 +69,7 @@ export default function Home() {
               <p className="text-sm font-medium text-muted-foreground">Votre espace</p>
               <p className="mt-1 text-xl font-semibold">Devis du jour</p>
             </div>
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+            <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
               En préparation
             </span>
           </div>
@@ -96,7 +103,7 @@ export default function Home() {
       </section>
 
       <footer className="mx-auto w-full max-w-6xl px-6 py-8 text-sm text-muted-foreground lg:px-8">
-        Devis Intelligent par Localiapro.fr
+        Nalto — Dictez. Vérifiez. Envoyez.
       </footer>
     </main>
   );

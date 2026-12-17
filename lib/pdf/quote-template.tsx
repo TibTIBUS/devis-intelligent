@@ -211,10 +211,10 @@ export function QuoteDocument({ data }: { data: QuotePdfData }) {
   const customer = data.snapshot.customer;
 
   return (
-    <Document title={`Devis ${data.snapshot.quote.number}`} author="Localiapro.fr" language="fr-FR">
+    <Document title={`Devis ${data.snapshot.quote.number}`} author="Nalto" language="fr-FR">
       <Page size="A4" style={styles.page} wrap>
         <View style={styles.header} fixed>
-          <View><Text style={styles.brand}>Localiapro.fr</Text><Text>Devis professionnel</Text></View>
+          <View><Text style={styles.brand}>Nalto</Text><Text>Devis professionnel</Text></View>
           <View style={styles.headerMeta}><Text style={styles.headerNumber}>{data.snapshot.quote.number}</Text><Text>Émis le {formatIsoDate(data.snapshot.quote.issuedOn)}</Text><Text>Valide jusqu’au {formatIsoDate(data.snapshot.quote.validUntil)}</Text></View>
         </View>
 
@@ -234,7 +234,7 @@ export function QuoteDocument({ data }: { data: QuotePdfData }) {
           <View style={styles.signature}><Text style={styles.strong}>Signature du professionnel</Text></View>
           <View style={styles.signature}><Text style={styles.strong}>Signature du client</Text></View>
         </View>
-        <Text fixed style={styles.footer} render={({ pageNumber, totalPages }) => `Localiapro.fr - ${data.snapshot.quote.number} - Page ${pageNumber} / ${totalPages}`} />
+        <Text fixed style={styles.footer} render={({ pageNumber, totalPages }) => `Nalto - ${data.snapshot.quote.number} - Page ${pageNumber} / ${totalPages}`} />
       </Page>
     </Document>
   );

@@ -28,7 +28,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
     <main className="flex min-h-svh justify-center px-6 py-12">
       <section className="w-full max-w-3xl space-y-8">
         <div className="space-y-3">
-          <p className="text-sm font-medium text-muted-foreground">Localiapro.fr</p>
+          <p className="text-sm font-medium text-muted-foreground">Nalto</p>
           <h1 className="text-3xl font-semibold tracking-tight">Devis enregistrés</h1>
           <p className="text-sm text-muted-foreground">Retrouvez et reprenez les devis de votre entreprise.</p>
           <Link className="inline-block text-sm font-medium underline" href="/devis/nouveau">Créer un devis</Link>

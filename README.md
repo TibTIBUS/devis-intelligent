@@ -1,7 +1,7 @@
-# Devis Intelligent — Thibaut Marie
+# Nalto — Thibaut Marie
 
-Application SaaS mobile-first de création de devis pour les artisans du
-bâtiment.
+Nalto, le devis terrain des artisans du bâtiment. Application pensée
+téléphone d’abord : dictez, vérifiez, envoyez.
 
 ## Prérequis
 

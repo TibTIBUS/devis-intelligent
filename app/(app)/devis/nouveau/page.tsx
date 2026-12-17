@@ -17,7 +17,7 @@ export default async function NewQuotePage() {
     <main className="flex min-h-svh justify-center px-6 py-12">
       <section className="w-full max-w-xl space-y-8">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground">Localiapro.fr</p>
+          <p className="text-sm font-medium text-muted-foreground">Nalto</p>
           <h1 className="text-3xl font-semibold tracking-tight">Nouveau devis</h1>
           <p className="text-sm text-muted-foreground">Commencez par choisir le client concerné. Le devis sera ensuite enregistré à chaque modification.</p>
         </div>

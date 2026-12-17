@@ -1,7 +1,7 @@
 {
-  "name": "devis-intelligent-localiapro",
+  "name": "nalto",
   "version": "0.1.0",
-  "description": "SaaS de création de devis pour les artisans du bâtiment.",
+  "description": "Nalto, le devis terrain des artisans du bâtiment.",
   "private": true,
   "engines": {
     "node": ">=22 <23"
