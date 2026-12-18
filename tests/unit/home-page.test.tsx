@@ -12,11 +12,11 @@ describe("home page", () => {
         name: "Votre devis prêt avant de quitter le chantier.",
       }),
     ).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: "Essayer gratuitement 14 jours" })[0].getAttribute("href")).toBe(
-      "/inscription",
+    expect(screen.getAllByRole("link", { name: "Essayer la démonstration sans compte" })[0].getAttribute("href")).toBe(
+      "/demonstration",
     );
-    expect(screen.getByRole("link", { name: "J'ai déjà un compte" }).getAttribute("href")).toBe(
-      "/connexion",
+    expect(screen.getByRole("link", { name: "Comment se passe le test" }).getAttribute("href")).toBe(
+      "/conditions-de-test",
     );
   });
 });

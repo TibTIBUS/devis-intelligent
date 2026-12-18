@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "Nalto",
     template: "%s | Nalto",
   },
-  description: "Nalto, le devis terrain des artisans du bâtiment. Dictez, vérifiez, envoyez.",
+  description: "Nalto, le devis terrain des artisans du bâtiment. Décrivez, vérifiez, transmettez.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

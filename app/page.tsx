@@ -15,24 +15,24 @@ const benefits = [
       "Mentions, assurances, TVA et numérotation sont vérifiées avant finalisation, en français simple.",
   },
   {
-    title: "Un PDF propre, prêt à envoyer",
+    title: "Un PDF propre, prêt à transmettre",
     description:
-      "Un devis clair et professionnel, généré dès que vous avez vérifié les lignes.",
+      "Un devis clair et professionnel, généré dès que vous avez vérifié les lignes, à transmettre vous-même à votre client.",
   },
 ];
 
 const steps = [
   {
-    title: "Dictez",
-    description: "Décrivez les travaux en sortant de chez le client, ou saisissez-les en quelques touches.",
+    title: "Décrivez",
+    description: "Décrivez les travaux en sortant de chez le client, au clavier ou avec le micro de votre téléphone.",
   },
   {
     title: "Vérifiez",
     description: "Relisez les lignes préparées depuis votre catalogue et confirmez vos prix.",
   },
   {
-    title: "Envoyez",
-    description: "Générez le PDF propre et transmettez-le à votre client sans repasser au bureau.",
+    title: "Transmettez",
+    description: "Générez le PDF propre et transmettez-le vous-même à votre client, sans repasser au bureau.",
   },
 ];
 
@@ -49,7 +49,7 @@ export default function Home() {
             className="border-white/30 bg-transparent text-nalto-cream hover:bg-white/10 hover:text-nalto-cream"
             variant="outline"
           >
-            <Link href="/connexion">Se connecter</Link>
+            <Link href="/demonstration">Démonstration</Link>
           </Button>
         </div>
       </header>
@@ -58,28 +58,30 @@ export default function Home() {
         <div className="max-w-2xl space-y-8">
           <div className="space-y-5">
             <p className="text-sm font-bold tracking-wide text-primary uppercase">
-              Dictez. Vérifiez. Envoyez.
+              Décrivez. Vérifiez. Transmettez.
             </p>
             <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
               Votre devis prêt avant de quitter le chantier.
             </h1>
             <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              Dictez les travaux, Nalto prépare les lignes depuis votre
-              catalogue et vos tarifs, vous vérifiez, vous envoyez. Aucun prix
-              inventé, jamais.
+              Décrivez les travaux, au clavier ou avec le micro de votre
+              téléphone. Nalto prépare les lignes depuis votre catalogue et
+              vos tarifs, vous vérifiez, puis vous transmettez le PDF. Aucun
+              prix inventé, jamais.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="/inscription">Essayer gratuitement 14 jours</Link>
+              <Link href="/demonstration">Essayer la démonstration sans compte</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/connexion">J&apos;ai déjà un compte</Link>
+              <Link href="/conditions-de-test">Comment se passe le test</Link>
             </Button>
           </div>
           <p className="text-sm text-muted-foreground">
-            Essai gratuit de 14 jours, sans carte bancaire. Ensuite
-            29,90 € HT par mois, ou 299 € HT par an.
+            Démonstration gratuite, sans compte et sans carte bancaire.
+            Vos saisies restent dans votre navigateur. Les premiers artisans
+            testeurs nous disent ensuite franchement ce qui doit changer.
           </p>
         </div>
 
@@ -142,19 +144,24 @@ export default function Home() {
           </div>
           <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-base leading-7">
-              <strong>29,90 € HT par mois</strong>, ou 299 € HT par an.
-              Commencez par 14 jours gratuits, sans carte bancaire, et voyez
-              si Nalto vous fait gagner du temps sur vos vrais devis.
+              <strong>Démonstration gratuite, sans compte</strong>, pour les
+              premiers artisans testeurs. Essayez le parcours devis avec un
+              client fictif, puis dites-nous franchement ce qui doit changer.
             </p>
             <Button asChild size="lg">
-              <Link href="/inscription">Essayer gratuitement 14 jours</Link>
+              <Link href="/demonstration">Essayer la démonstration sans compte</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      <footer className="mx-auto w-full max-w-6xl px-6 py-8 text-sm text-muted-foreground lg:px-8">
-        Nalto — Dictez. Vérifiez. Envoyez.
+      <footer className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <p>Nalto — Décrivez. Vérifiez. Transmettez.</p>
+        <nav aria-label="Informations légales" className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link className="underline-offset-4 hover:underline" href="/mentions-legales">Mentions légales</Link>
+          <Link className="underline-offset-4 hover:underline" href="/conditions-de-test">Conditions de test</Link>
+          <Link className="underline-offset-4 hover:underline" href="/confidentialite">Confidentialité</Link>
+        </nav>
       </footer>
     </main>
   );
