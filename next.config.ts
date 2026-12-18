@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   // Les consignes du projet sont synchronisées et ne doivent pas être réécrites.
@@ -46,5 +47,7 @@ const nextConfig: NextConfig = {
     },
   },
 };
+
+initOpenNextCloudflareForDev();
 
 export default nextConfig;

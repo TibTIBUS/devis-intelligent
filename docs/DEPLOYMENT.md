@@ -123,3 +123,32 @@ ligne sont regroupées et validées.
 En cas d'incident, ne republiez pas à l'aveugle. Ouvrez la page **Deploys**
 Netlify et republiez le dernier déploiement sain depuis l'interface, puis
 consignez le problème avant de préparer un correctif.
+
+## Migration Cloudflare Workers (18 décembre 2026)
+
+Le déploiement Netlify du 17 décembre 2026 a échoué à la publication
+(« Project not found »), tests verts. Le code est prêt pour Cloudflare
+Workers via l'adaptateur OpenNext (`@opennextjs/cloudflare` 1.20.4,
+Next.js 16.3.8) :
+
+- `open-next.config.ts` et `wrangler.jsonc` : Worker `nalto`, adresse
+  workers.dev d'abord, aucun domaine acheté, compatibilité Node.js,
+  aucun secret dans le dépôt.
+- Scripts : `npm run cf:build`, `npm run cf:preview`,
+  `npm run cf:deploy`.
+- Le `proxy.ts` de session exige le support expérimental du middleware
+  Node.js de l'adaptateur 1.20.3 et plus ; build vérifié le
+  18 décembre 2026, avertissement expérimental affiché.
+- Taille mesurée au déploiement à blanc : environ 20 Mio envoyés,
+  environ 4,3 Mio compressés. Au-dessus de la limite compressée du plan
+  Workers gratuit : prévoir le plan payant ou un allègement, décision
+  de Thib avant tout paiement.
+- Variables à saisir dans Cloudflare, noms seulement : APP_ENV,
+  NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_SUPABASE_URL,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY
+  (secret), OPENAI_API_KEY (secret), OPENAI_TEXT_MODEL,
+  OPENAI_REALTIME_MODEL.
+- Avant le premier déploiement réel : accès Cloudflare de Thib ou
+  d'Instinct, choix environnement Supabase d'essai séparé (recommandé)
+  ou production directe, adresse workers.dev ajoutée dans Supabase
+  Auth, test réel connexion, client, devis et PDF.

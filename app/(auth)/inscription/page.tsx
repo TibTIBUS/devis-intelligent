@@ -19,9 +19,9 @@ export default async function SignUpPage() {
       <section className="w-full max-w-sm space-y-6">
         <div className="space-y-2">
           <p className="text-sm font-medium text-muted-foreground">Nalto</p>
-          <h1 className="text-3xl font-semibold tracking-tight">Créer un compte</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Essayez Nalto gratuitement</h1>
           <p className="text-sm text-muted-foreground">
-            Utilisez au moins 8 caractères pour votre mot de passe.
+            14 jours gratuits, sans carte bancaire. Votre premier devis dans la foulée, configuration en moins de 10 minutes. Mot de passe : 8 caractères minimum.
           </p>
         </div>
         <GoogleOAuthForm action={signInWithGoogle} />

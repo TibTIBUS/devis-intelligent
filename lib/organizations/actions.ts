@@ -54,5 +54,5 @@ export async function createInitialOrganization(
     };
   }
 
-  redirect("/entreprise/logo");
+  redirect("/entreprise/informations-legales");
 }

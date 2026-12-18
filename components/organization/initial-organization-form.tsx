@@ -22,8 +22,8 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <Button className="w-full" disabled={pending} type="submit">
-      {pending ? "Création en cours…" : "Créer mon entreprise"}
+    <Button className="h-12 w-full text-base" disabled={pending} size="lg" type="submit">
+      {pending ? "Création en cours…" : "Continuer"}
     </Button>
   );
 }
@@ -41,7 +41,7 @@ export function InitialOrganizationForm({ action }: InitialOrganizationFormProps
           aria-describedby={state.fieldErrors?.name ? "name-error" : undefined}
           aria-invalid={Boolean(state.fieldErrors?.name)}
           autoComplete="organization"
-          className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          className="h-12 w-full rounded-md border border-input bg-background px-3 text-base"
           id="name"
           maxLength={120}
           name="name"
@@ -63,7 +63,7 @@ export function InitialOrganizationForm({ action }: InitialOrganizationFormProps
           aria-describedby={state.fieldErrors?.trade ? "trade-error" : undefined}
           aria-invalid={Boolean(state.fieldErrors?.trade)}
           autoComplete="organization-title"
-          className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+          className="h-12 w-full rounded-md border border-input bg-background px-3 text-base"
           id="trade"
           maxLength={80}
           name="trade"
