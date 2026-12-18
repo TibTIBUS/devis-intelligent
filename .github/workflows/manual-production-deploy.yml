@@ -37,5 +37,5 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: >-
           npx netlify deploy --prod --context production
-          --site 1b90e162-a6d8-4cb2-be9f-d366f3828a3f
+          --site fb7cdc71-2205-4958-9a37-d4758067fcd4
           --message "Manual production release from $GITHUB_SHA"
