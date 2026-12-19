@@ -64,3 +64,58 @@ jobs:
 
       - name: Test database
         run: npm run db:test
+
+  # Migration Neon : PostgreSQL 17 standard, sans Supabase. Base jetable,
+  # détruite à la fin du job ; aucun secret, aucune donnée réelle.
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_MIGRATION_URL: postgresql://postgres:postgres@localhost:5432/nalto_ci
+      TEST_DATABASE_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install pgTAP in the database container
+        run: >-
+          docker exec ${{ job.services.postgres.id }}
+          bash -c "apt-get update -qq && apt-get install -y -qq postgresql-17-pgtap"
+
+      - name: Install pg_prove
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libtap-parser-sourcehandler-pgtap-perl
+
+      - name: Create the CI database
+        run: psql "$TEST_DATABASE_ADMIN_URL" -c "create database nalto_ci"
+
+      - name: Apply migrations
+        run: npm run db:migrate
+
+      - name: Database tests (pgTAP)
+        run: |
+          psql "$DATABASE_MIGRATION_URL" -c "create extension if not exists pgtap"
+          pg_prove --dbname "$DATABASE_MIGRATION_URL" --recurse --ext .sql db/tests/
+
+      - name: Integration tests
+        run: npm run test:integration

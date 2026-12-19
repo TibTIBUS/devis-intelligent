@@ -42,3 +42,34 @@ Les tests pgTAP seront conservés dans `supabase/tests/` et exécutés par :
 npm run db:lint
 npm run db:test
 ```
+
+## PostgreSQL standard (migration Neon en cours)
+
+La base cible est PostgreSQL 17, hébergée par Neon, sans aucun service
+Supabase. Jusqu'à l'étape 3, l'application en ligne utilise encore le schéma
+`supabase/`.
+
+- `db/migrations/NNNN_nom.sql` : migrations appliquées dans l'ordre, une seule
+  fois, chacune dans une transaction. Les fichiers ne contiennent donc ni
+  `BEGIN` ni `COMMIT`.
+- Une migration appliquée ne se modifie plus : son empreinte SHA-256 est
+  contrôlée à chaque exécution, et toute correction passe par une nouvelle
+  migration.
+- `db/tests/*.sql` : tests pgTAP.
+- `npm run db:migrate` lit `DATABASE_MIGRATION_URL` : connexion directe (non
+  mutualisée) avec le rôle propriétaire. L'application n'utilise jamais cette
+  variable.
+- `npm run test:integration` crée une base jetable par test à partir de
+  `TEST_DATABASE_ADMIN_URL`, puis la supprime.
+
+En local, avec PostgreSQL 17 et pgTAP installés :
+
+```text
+npm run db:migrate
+psql "$DATABASE_MIGRATION_URL" -c "create extension if not exists pgtap"
+pg_prove --dbname "$DATABASE_MIGRATION_URL" --recurse --ext .sql db/tests/
+npm run test:integration
+```
+
+La CI exécute les mêmes étapes dans le job `postgres`, sur une base jetable,
+sans secret ni donnée réelle.
