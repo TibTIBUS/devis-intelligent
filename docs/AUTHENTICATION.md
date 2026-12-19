@@ -68,3 +68,30 @@ Pour Supabase local, renseigner
 `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, puis activer
 `auth.external.google.enabled` dans `supabase/config.toml` uniquement sur un
 environnement disposant de ces identifiants.
+
+## Better Auth (migration Neon, L1)
+
+Better Auth 1.7.31 est installé dans l'application et remplacera Supabase
+Auth. Les écrans de connexion utilisent encore Supabase jusqu'à l'étape 3.
+
+- Configuration unique : `lib/auth/auth-options.ts`, utilisée par
+  l'application (`lib/auth/server-auth.ts`, réservé au serveur), par le
+  script de comptes de test et par les tests.
+- Route : `app/api/auth/[...all]/route.ts`. L'instance est créée au premier
+  appel : la compilation ne demande ni base ni secret.
+- Tables : schéma `auth` (`users`, `sessions`, `accounts`, `verifications`,
+  `rate_limits`), identifiants UUID, migration `db/migrations/0001`.
+- Inscription publique fermée par deux barrières : l'option
+  `disableSignUp` et le retrait de la route `/sign-up/email` (404).
+- Comptes : uniquement des comptes de test fictifs, en `.test`, créés par
+  `npx tsx scripts/auth/create-test-account.mts --email artisan-a@nalto.test`
+  (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL` requis ;
+  `TEST_ACCOUNT_PASSWORD` facultatif).
+- Session : cookie `nalto.session_token` (`__Secure-` en HTTPS), HttpOnly,
+  SameSite=Lax, 400 jours, prolongé à chaque jour d'utilisation. L'artisan
+  reste connecté tant qu'il ne se déconnecte pas, comme avec le cookie
+  Supabase actuel (même durée de 400 jours, plafond des navigateurs).
+- Adresse vérifiée exigée pour se connecter ; mot de passe de 8 caractères
+  minimum ; 3 tentatives de connexion par 10 secondes et par adresse IP,
+  compteur partagé en base.
+- Pas de connexion Google pour l'instant ; aucune télémétrie envoyée.

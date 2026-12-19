@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  parseAuthEnv,
   parseOpenAIEnv,
   parsePublicEnv,
   parseSupabaseAdminEnv,
@@ -61,5 +62,32 @@ describe("environment validation", () => {
       OPENAI_TEXT_MODEL: "text-model-test",
     });
     expect(() => parseOpenAIEnv({ OPENAI_API_KEY: "openai-test" })).toThrow();
+  });
+
+  it("accepts the Better Auth server configuration", () => {
+    const authEnv = {
+      BETTER_AUTH_SECRET: "a".repeat(32),
+      DATABASE_URL: "postgresql://nalto_app:secret@db.example.test/nalto",
+      NEXT_PUBLIC_APP_URL: "https://nalto.example.test",
+    };
+    expect(parseAuthEnv(authEnv)).toEqual(authEnv);
+  });
+
+  it("rejects a short Better Auth secret", () => {
+    expect(() =>
+      parseAuthEnv({
+        BETTER_AUTH_SECRET: "trop-court",
+        DATABASE_URL: "postgresql://nalto_app:secret@db.example.test/nalto",
+        NEXT_PUBLIC_APP_URL: "https://nalto.example.test",
+      }),
+    ).toThrow("au moins 32 caractères");
+  });
+
+  it("rejects a missing or non-PostgreSQL database URL", () => {
+    const base = { BETTER_AUTH_SECRET: "a".repeat(32), NEXT_PUBLIC_APP_URL: "https://nalto.example.test" };
+    expect(() => parseAuthEnv(base)).toThrow();
+    expect(() => parseAuthEnv({ ...base, DATABASE_URL: "https://example.test/base" })).toThrow(
+      "URL PostgreSQL",
+    );
   });
 });
