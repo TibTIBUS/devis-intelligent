@@ -27,6 +27,10 @@ npm run test
 npm run build
 ```
 
+Les tests d'intégration demandent un serveur PostgreSQL 17 jetable
+(`TEST_DATABASE_ADMIN_URL`) : `npm run test:integration`. Voir
+[docs/DATABASE.md](docs/DATABASE.md).
+
 ## Déploiement
 
 La configuration Netlify et la séparation stricte entre preview et production

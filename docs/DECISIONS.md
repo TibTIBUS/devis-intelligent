@@ -199,3 +199,15 @@ La publication passe uniquement par `main`, après les contrôles locaux. Les
 tests E2E qui créent des données ne s'exécutent pas contre le site public ; les
 vérifications en ligne utilisent un compte de démonstration dédié. Cette
 dérogation sera levée dès qu'un environnement Supabase isolé sera disponible.
+
+## DB-003 — migrations PostgreSQL standard et immuables
+
+Le schéma cible (Neon) est versionné dans `db/migrations` et appliqué par un
+lanceur minimal (`scripts/db/migrate.mts`) qui n'utilise que le pilote `pg`.
+Chaque fichier s'exécute dans sa propre transaction : un échec n'enregistre
+rien et ne laisse aucun objet partiel. Un verrou consultatif empêche deux
+exécutions simultanées d'appliquer deux fois la même migration.
+
+L'empreinte de chaque migration appliquée est enregistrée. Une migration
+modifiée après coup, ou présente en base mais absente du dépôt, bloque
+l'exécution : l'historique du schéma ne peut pas diverger en silence.
