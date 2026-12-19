@@ -211,3 +211,18 @@ exécutions simultanées d'appliquer deux fois la même migration.
 L'empreinte de chaque migration appliquée est enregistrée. Une migration
 modifiée après coup, ou présente en base mais absente du dépôt, bloque
 l'exécution : l'historique du schéma ne peut pas diverger en silence.
+
+## AUTH-005 — Better Auth dans l'application, identités dans le schéma auth
+
+Better Auth remplace Supabase Auth (décision Muse'tte, décembre 2026). Ses
+tables vivent dans le schéma `auth`, et la table des utilisateurs garde le nom
+`auth.users`, avec des identifiants UUID : les références du schéma métier
+existant restent valables au portage (L2).
+
+La configuration est une fonction pure qui reçoit le pool, le secret et l'URL.
+L'application, le script de comptes de test et les tests vérifient ainsi la
+même configuration. Seul le script peut créer un compte, et uniquement avec
+une adresse en `.test`, domaine réservé qui ne peut appartenir à personne.
+
+La durée de session reproduit le comportement actuel : un cookie de 400 jours,
+prolongé à l'usage, que seule la déconnexion interrompt en pratique.
